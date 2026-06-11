@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultation Recording Manager</title>
+<link rel="stylesheet" href="style.css">
+<p style="text-align:center;margin-bottom:25px;color:#666;">
+Manage consultation recordings professionally
+</p>
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<body>
+
+<div class="container">
+    <div class="navbar">
+    <div class="logo">🔮 Humara Pandit CRM</div>
+    <div class="nav-text">Consultation Recording Manager</div>
+</div>
+
+<h1>Consultation Recording Manager</h1>
+<h3 style="text-align:center;color:#666;margin-top:-10px;margin-bottom:25px;">
+Astrology Consultation Management System
+</h3>
+
+<div class="form-box">
+
+<input type="text" id="clientName" placeholder="Client Name">
+
+<input type="text" id="astrologerName" placeholder="Astrologer Name">
+
+<input type="date" id="date">
+
+<input type="text" id="recordingLink" placeholder="Recording Link">
+
+<button onclick="addConsultation()">Add Consultation</button>
+
+</div>
+<div class="stats-card">
+    <h2 id="totalRecords">0</h2>
+    <p>Total Consultations</p>
+</div>
+
+<input type="text" id="search"
+placeholder="Search Client"
+onkeyup="displayConsultations()">
+
+
+<div id="consultationList"></div>
+<footer class="footer">
+    <p>© 2026 Consultation Recording Manager | Developed by Vasu Mittal</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
