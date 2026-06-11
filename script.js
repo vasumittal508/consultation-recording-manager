@@ -52,60 +52,6 @@ saveData();
 displayConsultations();
 }
 
-function displayConsultations(){
-
-let search =
-document.getElementById("search")
-.value
-.toLowerCase();
-
-let output="";
-
-consultations.forEach((c,index)=>{
-
-if(c.client.toLowerCase().includes(search)){
-
-output+=`
-<div class="card">
-<h3>👤 ${c.client}</h3>
-
-<p>🔮 <b>Astrologer:</b> ${c.astrologer}</p>
-
-<p>📅 <b>Date:</b> ${c.date}</p>
-
-<p>
-🎥
-<a href="${c.link}" target="_blank">
-Open Recording
-</a>
-</p>
-
-<p>
-<a href="${c.link}" target="_blank">
-Open Recording
-</a>
-</p>
-<button onclick="editConsultation(${index})">
-Edit
-</button>
-
-<button onclick="deleteConsultation(${index})">
-Delete
-</button>
-
-</div>
-`;
-}
-
-});
-
-document.getElementById("consultationList")
-.innerHTML=output;
-
-document.getElementById("totalRecords").innerText =
-consultations.length;
-
-displayConsultations();
 function editConsultation(index){
 
 let newName = prompt(
@@ -124,3 +70,57 @@ displayConsultations();
 }
 
 }
+
+function displayConsultations(){
+
+let search =
+document.getElementById("search")
+.value
+.toLowerCase();
+
+let output="";
+
+consultations.forEach((c,index)=>{
+
+if(c.client.toLowerCase().includes(search)){
+
+output += `
+<div class="card">
+
+<h3>👤 ${c.client}</h3>
+
+<p>🔮 <b>Astrologer:</b> ${c.astrologer}</p>
+
+<p>📅 <b>Date:</b> ${c.date}</p>
+
+<p>
+🎥
+<a href="${c.link}" target="_blank">
+Open Recording
+</a>
+</p>
+
+<button onclick="editConsultation(${index})">
+✏️ Edit
+</button>
+
+<button onclick="deleteConsultation(${index})">
+🗑️ Delete
+</button>
+
+</div>
+`;
+
+}
+
+});
+
+document.getElementById("consultationList")
+.innerHTML = output;
+
+document.getElementById("totalRecords").innerText =
+consultations.length;
+
+}
+
+displayConsultations();
